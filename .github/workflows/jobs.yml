@@ -1,5 +1,9 @@
 name: Jobs Test
-on: push
+on: 
+ workflow-run:
+   workflows: [first workflow]
+   types:
+    - complete
 jobs:
  validate-html:
   runs-on: windows-latest
