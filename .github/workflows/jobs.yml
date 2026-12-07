@@ -10,10 +10,21 @@ jobs:
 
     - name: valiadate html file
       run: test -f index.html
+
  validate-js:  
   runs-on: windows-latest
   steps:
+
     - name: get-repo-code
       uses: actions/checkout@v4
+
     - name: validate js code 
       run: test -f script.js
+ validate-code:
+   steps:
+   
+     - name: validate js code 
+       run: node --check script.js
+
+     - name: validate html code 
+       run: node --check index.html
