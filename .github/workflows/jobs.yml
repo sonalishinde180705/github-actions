@@ -3,10 +3,11 @@ on:
  workflow_run:
    workflows: [first workflow]
    types:
-    - complete
+    - completed
 jobs:
  validate-html:
   runs-on: windows-latest
+  if: ${{github.event.workflow_run.conclusion == 'success'}}
   steps:
     - name: get-repo-code
       uses: actions/checkout@v4
