@@ -7,7 +7,9 @@ jobs:
       - name: Hello Github Actions
         run: echo "Hello github actions"
       - name: Bye github actions
-        run: echo "Bye github actions " 
+        run: echo "Bye github actions "
+      - name: job intentionaly fail
+        run: exit 1 
     
  
  
