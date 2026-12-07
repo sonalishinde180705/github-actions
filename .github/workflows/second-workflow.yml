@@ -5,11 +5,11 @@ jobs:
   runs-on: windows-latest
   steps:
     - name: "welcom"
-      run: echo"welcom to code step by step"
+      run: echo "welcom to code step by step"
  bye-job:
-   runs-on: window-latest
+   runs-on: windows-latest
    steps:
     - name: "bye"
-      run: echo"bye bye githubb code"
+      run: echo "bye bye githubb code"
  
  
