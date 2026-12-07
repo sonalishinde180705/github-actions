@@ -1,6 +1,5 @@
 name: Jobs Test
 on: push
-  
 jobs:
  validate-html:
   runs-on: windows-latest
@@ -21,7 +20,7 @@ jobs:
     - name: validate js code 
       run: test -f script.js
  validate-code:
- needs: [validate-js,validate-html]
+  needs: [validate-js ,validate-html]
   runs-on: windows-latest
   steps:
    - name: get-repo-code 
