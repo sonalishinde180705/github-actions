@@ -1,0 +1,20 @@
+name: Jobs Test
+on: 
+ push:
+  workflow_dispatch:
+jobs:
+ validate-html:
+   runs-on: windows-latest
+   steps:
+     - name: get-repo-code
+       run: actions/checkout@v4
+
+     - name: valiadate html file
+       run: test -f index.html
+ valiadte-js:  
+   runs-on: windows-latest
+   steps:
+     - name: get-repo-code
+       run: actions/checkout@v4
+     - name: validate js code 
+       run: test -f script.js
