@@ -13,3 +13,6 @@ jobs:
      #test checks the condition and -f is check file exists or  not 
    - name: validate js file
      run: test -f script.js
+     
+   - name: validate css file
+     run : test -f  style.css
