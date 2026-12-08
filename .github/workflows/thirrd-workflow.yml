@@ -1,0 +1,9 @@
+name: check 
+on: push
+jobs:
+ welcom-job:
+  runs-on: windows-latest
+  steps: 
+  - name: welcom to github
+    run: echo "welcome to my github profile"
+  
