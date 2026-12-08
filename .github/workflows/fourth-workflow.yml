@@ -1,11 +1,16 @@
 name: fourth workflow
-on: push
+on: 
+ workflow_run:
+  workflows: [Jobs Test]
+  types: 
+    - completed
 jobs:
  validate-html:
-   runs-on: windows-latest
-   steps:
+  runs-on: windows-latest
+  if: ${{github.event.workflow_run.conclusion == 'success'}}
+  steps:
     - name: get-repo-code
-      uses: ctions/checkout@v4
+      uses: actions/checkout@v4
     
     - name: validate html
       run: test -f index.html
@@ -13,7 +18,7 @@ jobs:
   runs-on: windows-latest
   steps:
   - name: get-repo-code
-    uses: actions/checkout@4
+    uses: actions/checkout@v4
   - name: validate js
     run: test -f script.js
  validate-code:
